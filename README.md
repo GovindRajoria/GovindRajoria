@@ -60,8 +60,9 @@ MobileNet for high-speed inference on mobile devices.
 - **[Real-Time Object Detection (Android)](https://github.com/GovindRajoria/Real-Time-Object-Detection-Android-Application)** —
   SSD MobileNet against a live Camera2 stream, CPU-only. Reference
   implementation for the paper above.
-- **[Face Recognition Attendance](https://github.com/GovindRajoria/Face-Recognition-Based-Attendance-System)** —
-  Haar cascade detection with a KNN classifier behind a Flask interface.
+- **[Face Recognition System](https://github.com/GovindRajoria/face-recognition-system)** —
+  CPU-only real-time recognition: Haar cascade detection plus LBPH, in a
+  capture → train → recognise pipeline that needs no GPU.
 - **[E-Commerce](https://github.com/GovindRajoria/E-Commerce)** — full-stack
   storefront: React and TypeScript over Express and Drizzle ORM with a shared
   schema module.
