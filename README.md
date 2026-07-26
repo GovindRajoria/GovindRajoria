@@ -35,8 +35,10 @@ uptime**. Earlier, quantization and pruning work took YOLO-based models to
 **Languages** — Python, C++, TypeScript, Kotlin, SQL
 **Vision & ML** — PyTorch, TensorFlow, TensorFlow Lite, OpenCV, YOLO (v8/v11), SSD MobileNet, scikit-learn
 **Edge optimization** — OpenVINO, TensorRT, quantization, pruning, IR export
-**Backend & web** — Node.js, Express, Flask, React, Vite
-**Data** — MySQL, SQLite
+**LLM systems** — Ollama, LangGraph, ReAct tool loops, hybrid graph/vector retrieval, Chroma, Kùzu
+**Backend & web** — Node.js, Express, FastAPI, Flask, React, Vite, Drizzle ORM
+**Data** — PostgreSQL, MySQL, SQLite
+**Delivery** — Docker, GitHub Actions, pytest, Vitest
 
 ---
 
@@ -54,6 +56,13 @@ MobileNet for high-speed inference on mobile devices.
 
 ### Projects
 
+- **[pipeline-sentry](https://github.com/GovindRajoria/pipeline-sentry)** — a
+  static-analysis and triage system for ML codebases. AST-aligned chunking into
+  a Kùzu graph plus a Chroma vector store, hybrid graph/vector retrieval, and a
+  LangGraph agent layer with human-in-the-loop review. Its evaluation harness
+  publishes what it measured rather than what would look best: local triage on
+  `llama3.1:8b` made the static-analysis output *worse*, and the write-up says
+  so.
 - **[FRIDAY](https://github.com/GovindRajoria/friday-assistant)** — a local-first
   voice assistant running a ReAct reasoning loop over Llama 3.1, chaining tools
   autonomously. Speech recognition, reasoning and synthesis all on-device.
@@ -65,7 +74,19 @@ MobileNet for high-speed inference on mobile devices.
   capture → train → recognise pipeline that needs no GPU.
 - **[E-Commerce](https://github.com/GovindRajoria/E-Commerce)** — full-stack
   storefront: React and TypeScript over Express and Drizzle ORM with a shared
-  schema module.
+  schema module, and portable email/password auth over bcrypt with sessions in
+  Postgres.
+
+All five run CI on every push, and the gates are real rather than smoke tests:
+pipeline-sentry runs its static analysis **inside the container image it builds**
+and fails unless it finds all eleven planted defects with none in the clean
+fixture; the Android app assembles its APK from a clean checkout; FRIDAY
+validates that no two skills claim the same name, which its plugin registry
+would otherwise resolve silently.
+
+Four carry a `docs/DESIGN.md` covering the decisions and their trade-offs.
+pipeline-sentry's equivalents are its `DEPLOYMENT.md` and the published
+evaluation.
 
 ---
 
